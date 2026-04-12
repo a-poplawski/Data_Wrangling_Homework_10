@@ -1,0 +1,113 @@
+---
+title: "Data Wrangling Homework 10"
+author: "Alex Poplawski"
+date: "4/10/2026"
+output: 
+  html_document:
+    code_folding: hide
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, warning = FALSE)
+library(knitr)
+library(tidyr)
+library(dplyr)
+library(forcats)
+library(ggplot2)
+library(lubridate)
+```
+
+## General Social Survey
+
+### Four Level Marital Status
+```{r}
+marital_status_summary <- gss_cat %>%
+  mutate(marital = fct_collapse(marital, 
+    "Pre-Marriage" = "Never married",
+    "Marriage" = c("Married", "Separated"), 
+    "Post-Marriage" = c("Divorced", "Widowed"),
+    "Missing" = "No answer"
+  )) %>% 
+  count(marital)
+
+marital_status_summary
+```
+^[Question 1 Complete.]
+
+### Year-Marriage-Status Combination Proportions
+```{r}
+marital_status_prop <- marital_status_summary <- gss_cat %>%
+  group_by(year, marital) %>%
+  summarize(count = n(), .groups = "drop") %>%
+  group_by(year) %>%
+  mutate(proportion = count / sum(count)) 
+
+marital_status_prop
+```
+^[Question 2 Complete.]
+
+### Marriage Level Status Reordered
+```{r}
+max_year <- max(marital_status_prop$year, na.rm = TRUE)
+
+max_year_proportions <- marital_status_prop %>% 
+  filter(year == max_year) %>%
+  select(year, marital, proportion) 
+max_year_proportions 
+
+marital_status_reordered <- marital_status_prop %>%
+  mutate(marital = fct_reorder(marital, ifelse(year == max_year, proportion, NA))) 
+marital_status_reordered
+```
+^[Question 3 Complete.]
+
+### Proportion Versus Year Lineplot
+```{r}
+ggplot(
+  marital_status_reordered, aes(x = year, y = proportion, color = marital)) + 
+  geom_line()
+```
+Looking at the line plot above, married is the marital status with the highest proportion whereas no answer has the lowest. Between all statuses, it seems to be pretty stable across all of the years with slight increases or decreases but nothing too major. ^[Question 4 Complete.]
+
+## Los Angelos Lakers
+
+### Date Conversion
+```{r}
+
+conversion <- lakers %>%
+  mutate(date_converted = make_date(date)) %>%
+  head(6) 
+conversion
+```
+I believe that the make_date() command does not work in this instance because it needs seperate, individual values for the year, month, and day. For example, it would have to be make_date(2008, 10, 28) not make_date(date). But, if you replace that command with ymd, there would be no issues and the correct output would be provided. ^[Question 1 Complete.]
+
+### Date Converted to String
+```{r}
+converted_date <- lakers %>%
+  mutate(
+    date_string = as.character(date),    
+    date_converted = ymd(date_string) 
+  ) %>% head(6) 
+
+converted_date
+```
+This way works much better than the make_date command as the as.character commands allowed me to convert the integer date into a string. Now, I am able to use the ymd command more clearly on that string to provide the correct output with the right format as well. ^[Question 2 Complete.] 
+
+### Distinct Dates
+```{r}
+converted_date <- lakers %>%
+  mutate(
+    date_converted = ymd(as.character(date)))
+
+distinct_dates <- converted_date %>%
+  distinct(date_converted) %>%  # Find unique dates
+  mutate(day_of_week = wday(date_converted, label = TRUE))
+distinct_dates
+
+ggplot(converted_date, aes(x = wday(date_converted, label = TRUE))) +
+  geom_bar() +
+  labs(title = "Count of Games on Distinct Days",
+       x = "Day of the Week",
+       y = "Number of Games")
+```
+^[Question 3 Complete.]
