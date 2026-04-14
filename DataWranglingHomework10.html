@@ -462,14 +462,34 @@ pre code {
   )) %&gt;% 
   count(marital)
 
-marital_status_summary</code></pre>
-<pre><code>## # A tibble: 4 × 2
-##   marital           n
-##   &lt;fct&gt;         &lt;int&gt;
-## 1 Missing          17
-## 2 Pre-Marriage   5416
-## 3 Marriage      10860
-## 4 Post-Marriage  5190</code></pre>
+marital_status_summary %&gt;% 
+  kable()</code></pre>
+<table>
+<thead>
+<tr class="header">
+<th align="left">marital</th>
+<th align="right">n</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Missing</td>
+<td align="right">17</td>
+</tr>
+<tr class="even">
+<td align="left">Pre-Marriage</td>
+<td align="right">5416</td>
+</tr>
+<tr class="odd">
+<td align="left">Marriage</td>
+<td align="right">10860</td>
+</tr>
+<tr class="even">
+<td align="left">Post-Marriage</td>
+<td align="right">5190</td>
+</tr>
+</tbody>
+</table>
 <p><a href="#fn1" class="footnote-ref" id="fnref1"><sup>1</sup></a></p>
 </div>
 <div id="year-marriage-status-combination-proportions" class="section level3">
@@ -480,22 +500,290 @@ marital_status_summary</code></pre>
   group_by(year) %&gt;%
   mutate(proportion = count / sum(count)) 
 
-marital_status_prop</code></pre>
-<pre><code>## # A tibble: 45 × 4
-## # Groups:   year [8]
-##     year marital       count proportion
-##    &lt;int&gt; &lt;fct&gt;         &lt;int&gt;      &lt;dbl&gt;
-##  1  2000 No answer         1   0.000355
-##  2  2000 Never married   712   0.253   
-##  3  2000 Separated       112   0.0398  
-##  4  2000 Divorced        441   0.157   
-##  5  2000 Widowed         273   0.0969  
-##  6  2000 Married        1278   0.454   
-##  7  2002 Never married   708   0.256   
-##  8  2002 Separated        96   0.0347  
-##  9  2002 Divorced        445   0.161   
-## 10  2002 Widowed         247   0.0893  
-## # ℹ 35 more rows</code></pre>
+marital_status_prop %&gt;% 
+  kable()</code></pre>
+<table>
+<thead>
+<tr class="header">
+<th align="right">year</th>
+<th align="left">marital</th>
+<th align="right">count</th>
+<th align="right">proportion</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="right">2000</td>
+<td align="left">No answer</td>
+<td align="right">1</td>
+<td align="right">0.0003550</td>
+</tr>
+<tr class="even">
+<td align="right">2000</td>
+<td align="left">Never married</td>
+<td align="right">712</td>
+<td align="right">0.2527512</td>
+</tr>
+<tr class="odd">
+<td align="right">2000</td>
+<td align="left">Separated</td>
+<td align="right">112</td>
+<td align="right">0.0397586</td>
+</tr>
+<tr class="even">
+<td align="right">2000</td>
+<td align="left">Divorced</td>
+<td align="right">441</td>
+<td align="right">0.1565495</td>
+</tr>
+<tr class="odd">
+<td align="right">2000</td>
+<td align="left">Widowed</td>
+<td align="right">273</td>
+<td align="right">0.0969116</td>
+</tr>
+<tr class="even">
+<td align="right">2000</td>
+<td align="left">Married</td>
+<td align="right">1278</td>
+<td align="right">0.4536741</td>
+</tr>
+<tr class="odd">
+<td align="right">2002</td>
+<td align="left">Never married</td>
+<td align="right">708</td>
+<td align="right">0.2560579</td>
+</tr>
+<tr class="even">
+<td align="right">2002</td>
+<td align="left">Separated</td>
+<td align="right">96</td>
+<td align="right">0.0347197</td>
+</tr>
+<tr class="odd">
+<td align="right">2002</td>
+<td align="left">Divorced</td>
+<td align="right">445</td>
+<td align="right">0.1609403</td>
+</tr>
+<tr class="even">
+<td align="right">2002</td>
+<td align="left">Widowed</td>
+<td align="right">247</td>
+<td align="right">0.0893309</td>
+</tr>
+<tr class="odd">
+<td align="right">2002</td>
+<td align="left">Married</td>
+<td align="right">1269</td>
+<td align="right">0.4589512</td>
+</tr>
+<tr class="even">
+<td align="right">2004</td>
+<td align="left">Never married</td>
+<td align="right">619</td>
+<td align="right">0.2201280</td>
+</tr>
+<tr class="odd">
+<td align="right">2004</td>
+<td align="left">Separated</td>
+<td align="right">95</td>
+<td align="right">0.0337838</td>
+</tr>
+<tr class="even">
+<td align="right">2004</td>
+<td align="left">Divorced</td>
+<td align="right">415</td>
+<td align="right">0.1475818</td>
+</tr>
+<tr class="odd">
+<td align="right">2004</td>
+<td align="left">Widowed</td>
+<td align="right">204</td>
+<td align="right">0.0725462</td>
+</tr>
+<tr class="even">
+<td align="right">2004</td>
+<td align="left">Married</td>
+<td align="right">1479</td>
+<td align="right">0.5259602</td>
+</tr>
+<tr class="odd">
+<td align="right">2006</td>
+<td align="left">No answer</td>
+<td align="right">6</td>
+<td align="right">0.0013304</td>
+</tr>
+<tr class="even">
+<td align="right">2006</td>
+<td align="left">Never married</td>
+<td align="right">1080</td>
+<td align="right">0.2394678</td>
+</tr>
+<tr class="odd">
+<td align="right">2006</td>
+<td align="left">Separated</td>
+<td align="right">156</td>
+<td align="right">0.0345898</td>
+</tr>
+<tr class="even">
+<td align="right">2006</td>
+<td align="left">Divorced</td>
+<td align="right">732</td>
+<td align="right">0.1623060</td>
+</tr>
+<tr class="odd">
+<td align="right">2006</td>
+<td align="left">Widowed</td>
+<td align="right">366</td>
+<td align="right">0.0811530</td>
+</tr>
+<tr class="even">
+<td align="right">2006</td>
+<td align="left">Married</td>
+<td align="right">2170</td>
+<td align="right">0.4811530</td>
+</tr>
+<tr class="odd">
+<td align="right">2008</td>
+<td align="left">No answer</td>
+<td align="right">5</td>
+<td align="right">0.0024716</td>
+</tr>
+<tr class="even">
+<td align="right">2008</td>
+<td align="left">Never married</td>
+<td align="right">531</td>
+<td align="right">0.2624815</td>
+</tr>
+<tr class="odd">
+<td align="right">2008</td>
+<td align="left">Separated</td>
+<td align="right">70</td>
+<td align="right">0.0346021</td>
+</tr>
+<tr class="even">
+<td align="right">2008</td>
+<td align="left">Divorced</td>
+<td align="right">281</td>
+<td align="right">0.1389026</td>
+</tr>
+<tr class="odd">
+<td align="right">2008</td>
+<td align="left">Widowed</td>
+<td align="right">164</td>
+<td align="right">0.0810677</td>
+</tr>
+<tr class="even">
+<td align="right">2008</td>
+<td align="left">Married</td>
+<td align="right">972</td>
+<td align="right">0.4804745</td>
+</tr>
+<tr class="odd">
+<td align="right">2010</td>
+<td align="left">No answer</td>
+<td align="right">1</td>
+<td align="right">0.0004892</td>
+</tr>
+<tr class="even">
+<td align="right">2010</td>
+<td align="left">Never married</td>
+<td align="right">565</td>
+<td align="right">0.2764188</td>
+</tr>
+<tr class="odd">
+<td align="right">2010</td>
+<td align="left">Separated</td>
+<td align="right">65</td>
+<td align="right">0.0318004</td>
+</tr>
+<tr class="even">
+<td align="right">2010</td>
+<td align="left">Divorced</td>
+<td align="right">341</td>
+<td align="right">0.1668297</td>
+</tr>
+<tr class="odd">
+<td align="right">2010</td>
+<td align="left">Widowed</td>
+<td align="right">181</td>
+<td align="right">0.0885519</td>
+</tr>
+<tr class="even">
+<td align="right">2010</td>
+<td align="left">Married</td>
+<td align="right">891</td>
+<td align="right">0.4359100</td>
+</tr>
+<tr class="odd">
+<td align="right">2012</td>
+<td align="left">Never married</td>
+<td align="right">526</td>
+<td align="right">0.2664640</td>
+</tr>
+<tr class="even">
+<td align="right">2012</td>
+<td align="left">Separated</td>
+<td align="right">68</td>
+<td align="right">0.0344478</td>
+</tr>
+<tr class="odd">
+<td align="right">2012</td>
+<td align="left">Divorced</td>
+<td align="right">317</td>
+<td align="right">0.1605876</td>
+</tr>
+<tr class="even">
+<td align="right">2012</td>
+<td align="left">Widowed</td>
+<td align="right">163</td>
+<td align="right">0.0825735</td>
+</tr>
+<tr class="odd">
+<td align="right">2012</td>
+<td align="left">Married</td>
+<td align="right">900</td>
+<td align="right">0.4559271</td>
+</tr>
+<tr class="even">
+<td align="right">2014</td>
+<td align="left">No answer</td>
+<td align="right">4</td>
+<td align="right">0.0015760</td>
+</tr>
+<tr class="odd">
+<td align="right">2014</td>
+<td align="left">Never married</td>
+<td align="right">675</td>
+<td align="right">0.2659574</td>
+</tr>
+<tr class="even">
+<td align="right">2014</td>
+<td align="left">Separated</td>
+<td align="right">81</td>
+<td align="right">0.0319149</td>
+</tr>
+<tr class="odd">
+<td align="right">2014</td>
+<td align="left">Divorced</td>
+<td align="right">411</td>
+<td align="right">0.1619385</td>
+</tr>
+<tr class="even">
+<td align="right">2014</td>
+<td align="left">Widowed</td>
+<td align="right">209</td>
+<td align="right">0.0823483</td>
+</tr>
+<tr class="odd">
+<td align="right">2014</td>
+<td align="left">Married</td>
+<td align="right">1158</td>
+<td align="right">0.4562648</td>
+</tr>
+</tbody>
+</table>
 <p><a href="#fn2" class="footnote-ref" id="fnref2"><sup>2</sup></a></p>
 </div>
 <div id="marriage-level-status-reordered" class="section level3">
@@ -505,35 +793,335 @@ marital_status_prop</code></pre>
 max_year_proportions &lt;- marital_status_prop %&gt;% 
   filter(year == max_year) %&gt;%
   select(year, marital, proportion) 
-max_year_proportions </code></pre>
-<pre><code>## # A tibble: 6 × 3
-## # Groups:   year [1]
-##    year marital       proportion
-##   &lt;int&gt; &lt;fct&gt;              &lt;dbl&gt;
-## 1  2014 No answer        0.00158
-## 2  2014 Never married    0.266  
-## 3  2014 Separated        0.0319 
-## 4  2014 Divorced         0.162  
-## 5  2014 Widowed          0.0823 
-## 6  2014 Married          0.456</code></pre>
+max_year_proportions %&gt;% 
+  kable()</code></pre>
+<table>
+<thead>
+<tr class="header">
+<th align="right">year</th>
+<th align="left">marital</th>
+<th align="right">proportion</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="right">2014</td>
+<td align="left">No answer</td>
+<td align="right">0.0015760</td>
+</tr>
+<tr class="even">
+<td align="right">2014</td>
+<td align="left">Never married</td>
+<td align="right">0.2659574</td>
+</tr>
+<tr class="odd">
+<td align="right">2014</td>
+<td align="left">Separated</td>
+<td align="right">0.0319149</td>
+</tr>
+<tr class="even">
+<td align="right">2014</td>
+<td align="left">Divorced</td>
+<td align="right">0.1619385</td>
+</tr>
+<tr class="odd">
+<td align="right">2014</td>
+<td align="left">Widowed</td>
+<td align="right">0.0823483</td>
+</tr>
+<tr class="even">
+<td align="right">2014</td>
+<td align="left">Married</td>
+<td align="right">0.4562648</td>
+</tr>
+</tbody>
+</table>
 <pre class="r"><code>marital_status_reordered &lt;- marital_status_prop %&gt;%
   mutate(marital = fct_reorder(marital, ifelse(year == max_year, proportion, NA))) 
-marital_status_reordered</code></pre>
-<pre><code>## # A tibble: 45 × 4
-## # Groups:   year [8]
-##     year marital       count proportion
-##    &lt;int&gt; &lt;fct&gt;         &lt;int&gt;      &lt;dbl&gt;
-##  1  2000 No answer         1   0.000355
-##  2  2000 Never married   712   0.253   
-##  3  2000 Separated       112   0.0398  
-##  4  2000 Divorced        441   0.157   
-##  5  2000 Widowed         273   0.0969  
-##  6  2000 Married        1278   0.454   
-##  7  2002 Never married   708   0.256   
-##  8  2002 Separated        96   0.0347  
-##  9  2002 Divorced        445   0.161   
-## 10  2002 Widowed         247   0.0893  
-## # ℹ 35 more rows</code></pre>
+marital_status_reordered %&gt;% 
+  kable()</code></pre>
+<table>
+<thead>
+<tr class="header">
+<th align="right">year</th>
+<th align="left">marital</th>
+<th align="right">count</th>
+<th align="right">proportion</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="right">2000</td>
+<td align="left">No answer</td>
+<td align="right">1</td>
+<td align="right">0.0003550</td>
+</tr>
+<tr class="even">
+<td align="right">2000</td>
+<td align="left">Never married</td>
+<td align="right">712</td>
+<td align="right">0.2527512</td>
+</tr>
+<tr class="odd">
+<td align="right">2000</td>
+<td align="left">Separated</td>
+<td align="right">112</td>
+<td align="right">0.0397586</td>
+</tr>
+<tr class="even">
+<td align="right">2000</td>
+<td align="left">Divorced</td>
+<td align="right">441</td>
+<td align="right">0.1565495</td>
+</tr>
+<tr class="odd">
+<td align="right">2000</td>
+<td align="left">Widowed</td>
+<td align="right">273</td>
+<td align="right">0.0969116</td>
+</tr>
+<tr class="even">
+<td align="right">2000</td>
+<td align="left">Married</td>
+<td align="right">1278</td>
+<td align="right">0.4536741</td>
+</tr>
+<tr class="odd">
+<td align="right">2002</td>
+<td align="left">Never married</td>
+<td align="right">708</td>
+<td align="right">0.2560579</td>
+</tr>
+<tr class="even">
+<td align="right">2002</td>
+<td align="left">Separated</td>
+<td align="right">96</td>
+<td align="right">0.0347197</td>
+</tr>
+<tr class="odd">
+<td align="right">2002</td>
+<td align="left">Divorced</td>
+<td align="right">445</td>
+<td align="right">0.1609403</td>
+</tr>
+<tr class="even">
+<td align="right">2002</td>
+<td align="left">Widowed</td>
+<td align="right">247</td>
+<td align="right">0.0893309</td>
+</tr>
+<tr class="odd">
+<td align="right">2002</td>
+<td align="left">Married</td>
+<td align="right">1269</td>
+<td align="right">0.4589512</td>
+</tr>
+<tr class="even">
+<td align="right">2004</td>
+<td align="left">Never married</td>
+<td align="right">619</td>
+<td align="right">0.2201280</td>
+</tr>
+<tr class="odd">
+<td align="right">2004</td>
+<td align="left">Separated</td>
+<td align="right">95</td>
+<td align="right">0.0337838</td>
+</tr>
+<tr class="even">
+<td align="right">2004</td>
+<td align="left">Divorced</td>
+<td align="right">415</td>
+<td align="right">0.1475818</td>
+</tr>
+<tr class="odd">
+<td align="right">2004</td>
+<td align="left">Widowed</td>
+<td align="right">204</td>
+<td align="right">0.0725462</td>
+</tr>
+<tr class="even">
+<td align="right">2004</td>
+<td align="left">Married</td>
+<td align="right">1479</td>
+<td align="right">0.5259602</td>
+</tr>
+<tr class="odd">
+<td align="right">2006</td>
+<td align="left">No answer</td>
+<td align="right">6</td>
+<td align="right">0.0013304</td>
+</tr>
+<tr class="even">
+<td align="right">2006</td>
+<td align="left">Never married</td>
+<td align="right">1080</td>
+<td align="right">0.2394678</td>
+</tr>
+<tr class="odd">
+<td align="right">2006</td>
+<td align="left">Separated</td>
+<td align="right">156</td>
+<td align="right">0.0345898</td>
+</tr>
+<tr class="even">
+<td align="right">2006</td>
+<td align="left">Divorced</td>
+<td align="right">732</td>
+<td align="right">0.1623060</td>
+</tr>
+<tr class="odd">
+<td align="right">2006</td>
+<td align="left">Widowed</td>
+<td align="right">366</td>
+<td align="right">0.0811530</td>
+</tr>
+<tr class="even">
+<td align="right">2006</td>
+<td align="left">Married</td>
+<td align="right">2170</td>
+<td align="right">0.4811530</td>
+</tr>
+<tr class="odd">
+<td align="right">2008</td>
+<td align="left">No answer</td>
+<td align="right">5</td>
+<td align="right">0.0024716</td>
+</tr>
+<tr class="even">
+<td align="right">2008</td>
+<td align="left">Never married</td>
+<td align="right">531</td>
+<td align="right">0.2624815</td>
+</tr>
+<tr class="odd">
+<td align="right">2008</td>
+<td align="left">Separated</td>
+<td align="right">70</td>
+<td align="right">0.0346021</td>
+</tr>
+<tr class="even">
+<td align="right">2008</td>
+<td align="left">Divorced</td>
+<td align="right">281</td>
+<td align="right">0.1389026</td>
+</tr>
+<tr class="odd">
+<td align="right">2008</td>
+<td align="left">Widowed</td>
+<td align="right">164</td>
+<td align="right">0.0810677</td>
+</tr>
+<tr class="even">
+<td align="right">2008</td>
+<td align="left">Married</td>
+<td align="right">972</td>
+<td align="right">0.4804745</td>
+</tr>
+<tr class="odd">
+<td align="right">2010</td>
+<td align="left">No answer</td>
+<td align="right">1</td>
+<td align="right">0.0004892</td>
+</tr>
+<tr class="even">
+<td align="right">2010</td>
+<td align="left">Never married</td>
+<td align="right">565</td>
+<td align="right">0.2764188</td>
+</tr>
+<tr class="odd">
+<td align="right">2010</td>
+<td align="left">Separated</td>
+<td align="right">65</td>
+<td align="right">0.0318004</td>
+</tr>
+<tr class="even">
+<td align="right">2010</td>
+<td align="left">Divorced</td>
+<td align="right">341</td>
+<td align="right">0.1668297</td>
+</tr>
+<tr class="odd">
+<td align="right">2010</td>
+<td align="left">Widowed</td>
+<td align="right">181</td>
+<td align="right">0.0885519</td>
+</tr>
+<tr class="even">
+<td align="right">2010</td>
+<td align="left">Married</td>
+<td align="right">891</td>
+<td align="right">0.4359100</td>
+</tr>
+<tr class="odd">
+<td align="right">2012</td>
+<td align="left">Never married</td>
+<td align="right">526</td>
+<td align="right">0.2664640</td>
+</tr>
+<tr class="even">
+<td align="right">2012</td>
+<td align="left">Separated</td>
+<td align="right">68</td>
+<td align="right">0.0344478</td>
+</tr>
+<tr class="odd">
+<td align="right">2012</td>
+<td align="left">Divorced</td>
+<td align="right">317</td>
+<td align="right">0.1605876</td>
+</tr>
+<tr class="even">
+<td align="right">2012</td>
+<td align="left">Widowed</td>
+<td align="right">163</td>
+<td align="right">0.0825735</td>
+</tr>
+<tr class="odd">
+<td align="right">2012</td>
+<td align="left">Married</td>
+<td align="right">900</td>
+<td align="right">0.4559271</td>
+</tr>
+<tr class="even">
+<td align="right">2014</td>
+<td align="left">No answer</td>
+<td align="right">4</td>
+<td align="right">0.0015760</td>
+</tr>
+<tr class="odd">
+<td align="right">2014</td>
+<td align="left">Never married</td>
+<td align="right">675</td>
+<td align="right">0.2659574</td>
+</tr>
+<tr class="even">
+<td align="right">2014</td>
+<td align="left">Separated</td>
+<td align="right">81</td>
+<td align="right">0.0319149</td>
+</tr>
+<tr class="odd">
+<td align="right">2014</td>
+<td align="left">Divorced</td>
+<td align="right">411</td>
+<td align="right">0.1619385</td>
+</tr>
+<tr class="even">
+<td align="right">2014</td>
+<td align="left">Widowed</td>
+<td align="right">209</td>
+<td align="right">0.0823483</td>
+</tr>
+<tr class="odd">
+<td align="right">2014</td>
+<td align="left">Married</td>
+<td align="right">1158</td>
+<td align="right">0.4562648</td>
+</tr>
+</tbody>
+</table>
 <p><a href="#fn3" class="footnote-ref" id="fnref3"><sup>3</sup></a></p>
 </div>
 <div id="proportion-versus-year-lineplot" class="section level3">
@@ -549,23 +1137,144 @@ marital_status_reordered</code></pre>
 <div id="date-conversion" class="section level3">
 <h3>Date Conversion</h3>
 <pre class="r"><code>conversion &lt;- lakers %&gt;%
-  mutate(date_converted = make_date(date)) %&gt;%
-  head(6) 
-conversion</code></pre>
-<pre><code>##       date opponent game_type  time period     etype team              player
-## 1 20081028      POR      home 12:00      1 jump ball  OFF                    
-## 2 20081028      POR      home 11:39      1      shot  LAL           Pau Gasol
-## 3 20081028      POR      home 11:37      1   rebound  LAL Vladimir Radmanovic
-## 4 20081028      POR      home 11:25      1      shot  LAL        Derek Fisher
-## 5 20081028      POR      home 11:23      1   rebound  LAL           Pau Gasol
-## 6 20081028      POR      home 11:22      1      shot  LAL           Pau Gasol
-##   result points  type  x  y date_converted
-## 1             0       NA NA -5877641-06-23
-## 2 missed      0  hook 23 13 -5877641-06-23
-## 3             0   off NA NA -5877641-06-23
-## 4 missed      0 layup 25  6 -5877641-06-23
-## 5             0   off NA NA -5877641-06-23
-## 6   made      2  hook 25 10 -5877641-06-23</code></pre>
+  mutate(date_converted = make_date(date))
+conversion %&gt;%
+  head(6) %&gt;%
+  kable()</code></pre>
+<table>
+<colgroup>
+<col width="7%" />
+<col width="7%" />
+<col width="8%" />
+<col width="5%" />
+<col width="5%" />
+<col width="8%" />
+<col width="4%" />
+<col width="17%" />
+<col width="5%" />
+<col width="5%" />
+<col width="5%" />
+<col width="2%" />
+<col width="2%" />
+<col width="12%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="right">date</th>
+<th align="left">opponent</th>
+<th align="left">game_type</th>
+<th align="left">time</th>
+<th align="right">period</th>
+<th align="left">etype</th>
+<th align="left">team</th>
+<th align="left">player</th>
+<th align="left">result</th>
+<th align="right">points</th>
+<th align="left">type</th>
+<th align="right">x</th>
+<th align="right">y</th>
+<th align="left">date_converted</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="right">20081028</td>
+<td align="left">POR</td>
+<td align="left">home</td>
+<td align="left">12:00</td>
+<td align="right">1</td>
+<td align="left">jump ball</td>
+<td align="left">OFF</td>
+<td align="left"></td>
+<td align="left"></td>
+<td align="right">0</td>
+<td align="left"></td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="left">-5877641-06-23</td>
+</tr>
+<tr class="even">
+<td align="right">20081028</td>
+<td align="left">POR</td>
+<td align="left">home</td>
+<td align="left">11:39</td>
+<td align="right">1</td>
+<td align="left">shot</td>
+<td align="left">LAL</td>
+<td align="left">Pau Gasol</td>
+<td align="left">missed</td>
+<td align="right">0</td>
+<td align="left">hook</td>
+<td align="right">23</td>
+<td align="right">13</td>
+<td align="left">-5877641-06-23</td>
+</tr>
+<tr class="odd">
+<td align="right">20081028</td>
+<td align="left">POR</td>
+<td align="left">home</td>
+<td align="left">11:37</td>
+<td align="right">1</td>
+<td align="left">rebound</td>
+<td align="left">LAL</td>
+<td align="left">Vladimir Radmanovic</td>
+<td align="left"></td>
+<td align="right">0</td>
+<td align="left">off</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="left">-5877641-06-23</td>
+</tr>
+<tr class="even">
+<td align="right">20081028</td>
+<td align="left">POR</td>
+<td align="left">home</td>
+<td align="left">11:25</td>
+<td align="right">1</td>
+<td align="left">shot</td>
+<td align="left">LAL</td>
+<td align="left">Derek Fisher</td>
+<td align="left">missed</td>
+<td align="right">0</td>
+<td align="left">layup</td>
+<td align="right">25</td>
+<td align="right">6</td>
+<td align="left">-5877641-06-23</td>
+</tr>
+<tr class="odd">
+<td align="right">20081028</td>
+<td align="left">POR</td>
+<td align="left">home</td>
+<td align="left">11:23</td>
+<td align="right">1</td>
+<td align="left">rebound</td>
+<td align="left">LAL</td>
+<td align="left">Pau Gasol</td>
+<td align="left"></td>
+<td align="right">0</td>
+<td align="left">off</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="left">-5877641-06-23</td>
+</tr>
+<tr class="even">
+<td align="right">20081028</td>
+<td align="left">POR</td>
+<td align="left">home</td>
+<td align="left">11:22</td>
+<td align="right">1</td>
+<td align="left">shot</td>
+<td align="left">LAL</td>
+<td align="left">Pau Gasol</td>
+<td align="left">made</td>
+<td align="right">2</td>
+<td align="left">hook</td>
+<td align="right">25</td>
+<td align="right">10</td>
+<td align="left">-5877641-06-23</td>
+</tr>
+</tbody>
+</table>
 <p>I believe that the make_date() command does not work in this instance because it needs seperate, individual values for the year, month, and day. For example, it would have to be make_date(2008, 10, 28) not make_date(date). But, if you replace that command with ymd, there would be no issues and the correct output would be provided. <a href="#fn5" class="footnote-ref" id="fnref5"><sup>5</sup></a></p>
 </div>
 <div id="date-converted-to-string" class="section level3">
@@ -574,23 +1283,153 @@ conversion</code></pre>
   mutate(
     date_string = as.character(date),    
     date_converted = ymd(date_string) 
-  ) %&gt;% head(6) 
+  )
 
-converted_date</code></pre>
-<pre><code>##       date opponent game_type  time period     etype team              player
-## 1 20081028      POR      home 12:00      1 jump ball  OFF                    
-## 2 20081028      POR      home 11:39      1      shot  LAL           Pau Gasol
-## 3 20081028      POR      home 11:37      1   rebound  LAL Vladimir Radmanovic
-## 4 20081028      POR      home 11:25      1      shot  LAL        Derek Fisher
-## 5 20081028      POR      home 11:23      1   rebound  LAL           Pau Gasol
-## 6 20081028      POR      home 11:22      1      shot  LAL           Pau Gasol
-##   result points  type  x  y date_string date_converted
-## 1             0       NA NA    20081028     2008-10-28
-## 2 missed      0  hook 23 13    20081028     2008-10-28
-## 3             0   off NA NA    20081028     2008-10-28
-## 4 missed      0 layup 25  6    20081028     2008-10-28
-## 5             0   off NA NA    20081028     2008-10-28
-## 6   made      2  hook 25 10    20081028     2008-10-28</code></pre>
+converted_date %&gt;% 
+  head(6) %&gt;%
+  kable()</code></pre>
+<table>
+<colgroup>
+<col width="6%" />
+<col width="6%" />
+<col width="7%" />
+<col width="4%" />
+<col width="5%" />
+<col width="7%" />
+<col width="3%" />
+<col width="15%" />
+<col width="5%" />
+<col width="5%" />
+<col width="4%" />
+<col width="2%" />
+<col width="2%" />
+<col width="9%" />
+<col width="11%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="right">date</th>
+<th align="left">opponent</th>
+<th align="left">game_type</th>
+<th align="left">time</th>
+<th align="right">period</th>
+<th align="left">etype</th>
+<th align="left">team</th>
+<th align="left">player</th>
+<th align="left">result</th>
+<th align="right">points</th>
+<th align="left">type</th>
+<th align="right">x</th>
+<th align="right">y</th>
+<th align="left">date_string</th>
+<th align="left">date_converted</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="right">20081028</td>
+<td align="left">POR</td>
+<td align="left">home</td>
+<td align="left">12:00</td>
+<td align="right">1</td>
+<td align="left">jump ball</td>
+<td align="left">OFF</td>
+<td align="left"></td>
+<td align="left"></td>
+<td align="right">0</td>
+<td align="left"></td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="left">20081028</td>
+<td align="left">2008-10-28</td>
+</tr>
+<tr class="even">
+<td align="right">20081028</td>
+<td align="left">POR</td>
+<td align="left">home</td>
+<td align="left">11:39</td>
+<td align="right">1</td>
+<td align="left">shot</td>
+<td align="left">LAL</td>
+<td align="left">Pau Gasol</td>
+<td align="left">missed</td>
+<td align="right">0</td>
+<td align="left">hook</td>
+<td align="right">23</td>
+<td align="right">13</td>
+<td align="left">20081028</td>
+<td align="left">2008-10-28</td>
+</tr>
+<tr class="odd">
+<td align="right">20081028</td>
+<td align="left">POR</td>
+<td align="left">home</td>
+<td align="left">11:37</td>
+<td align="right">1</td>
+<td align="left">rebound</td>
+<td align="left">LAL</td>
+<td align="left">Vladimir Radmanovic</td>
+<td align="left"></td>
+<td align="right">0</td>
+<td align="left">off</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="left">20081028</td>
+<td align="left">2008-10-28</td>
+</tr>
+<tr class="even">
+<td align="right">20081028</td>
+<td align="left">POR</td>
+<td align="left">home</td>
+<td align="left">11:25</td>
+<td align="right">1</td>
+<td align="left">shot</td>
+<td align="left">LAL</td>
+<td align="left">Derek Fisher</td>
+<td align="left">missed</td>
+<td align="right">0</td>
+<td align="left">layup</td>
+<td align="right">25</td>
+<td align="right">6</td>
+<td align="left">20081028</td>
+<td align="left">2008-10-28</td>
+</tr>
+<tr class="odd">
+<td align="right">20081028</td>
+<td align="left">POR</td>
+<td align="left">home</td>
+<td align="left">11:23</td>
+<td align="right">1</td>
+<td align="left">rebound</td>
+<td align="left">LAL</td>
+<td align="left">Pau Gasol</td>
+<td align="left"></td>
+<td align="right">0</td>
+<td align="left">off</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="left">20081028</td>
+<td align="left">2008-10-28</td>
+</tr>
+<tr class="even">
+<td align="right">20081028</td>
+<td align="left">POR</td>
+<td align="left">home</td>
+<td align="left">11:22</td>
+<td align="right">1</td>
+<td align="left">shot</td>
+<td align="left">LAL</td>
+<td align="left">Pau Gasol</td>
+<td align="left">made</td>
+<td align="right">2</td>
+<td align="left">hook</td>
+<td align="right">25</td>
+<td align="right">10</td>
+<td align="left">20081028</td>
+<td align="left">2008-10-28</td>
+</tr>
+</tbody>
+</table>
 <p>This way works much better than the make_date command as the as.character commands allowed me to convert the integer date into a string. Now, I am able to use the ymd command more clearly on that string to provide the correct output with the right format as well. <a href="#fn6" class="footnote-ref" id="fnref6"><sup>6</sup></a></p>
 </div>
 <div id="distinct-dates" class="section level3">
@@ -602,86 +1441,330 @@ converted_date</code></pre>
 distinct_dates &lt;- converted_date %&gt;%
   distinct(date_converted) %&gt;%  # Find unique dates
   mutate(day_of_week = wday(date_converted, label = TRUE))
-distinct_dates</code></pre>
-<pre><code>##    date_converted day_of_week
-## 1      2008-10-28         Tue
-## 2      2008-10-29         Wed
-## 3      2008-11-01         Sat
-## 4      2008-11-05         Wed
-## 5      2008-11-09         Sun
-## 6      2008-11-11         Tue
-## 7      2008-11-14         Fri
-## 8      2008-11-18         Tue
-## 9      2008-11-20         Thu
-## 10     2008-11-21         Fri
-## 11     2008-11-23         Sun
-## 12     2008-11-25         Tue
-## 13     2008-11-28         Fri
-## 14     2008-11-30         Sun
-## 15     2008-12-02         Tue
-## 16     2008-12-03         Wed
-## 17     2008-12-05         Fri
-## 18     2008-12-07         Sun
-## 19     2008-12-09         Tue
-## 20     2008-12-10         Wed
-## 21     2008-12-12         Fri
-## 22     2008-12-14         Sun
-## 23     2008-12-16         Tue
-## 24     2008-12-19         Fri
-## 25     2008-12-20         Sat
-## 26     2008-12-22         Mon
-## 27     2008-12-23         Tue
-## 28     2008-12-25         Thu
-## 29     2009-01-02         Fri
-## 30     2009-01-04         Sun
-## 31     2009-01-06         Tue
-## 32     2009-01-07         Wed
-## 33     2009-01-09         Fri
-## 34     2009-01-11         Sun
-## 35     2009-01-13         Tue
-## 36     2009-01-14         Wed
-## 37     2009-01-16         Fri
-## 38     2009-01-19         Mon
-## 39     2009-01-21         Wed
-## 40     2009-01-22         Thu
-## 41     2009-01-25         Sun
-## 42     2009-01-30         Fri
-## 43     2009-01-31         Sat
-## 44     2009-02-02         Mon
-## 45     2009-02-04         Wed
-## 46     2009-02-05         Thu
-## 47     2009-02-08         Sun
-## 48     2009-02-10         Tue
-## 49     2009-02-17         Tue
-## 50     2009-02-18         Wed
-## 51     2009-02-20         Fri
-## 52     2009-02-22         Sun
-## 53     2009-02-24         Tue
-## 54     2009-02-26         Thu
-## 55     2009-02-27         Fri
-## 56     2009-03-01         Sun
-## 57     2009-03-03         Tue
-## 58     2009-03-06         Fri
-## 59     2009-03-09         Mon
-## 60     2009-03-11         Wed
-## 61     2009-03-12         Thu
-## 62     2009-03-15         Sun
-## 63     2009-03-17         Tue
-## 64     2009-03-19         Thu
-## 65     2009-03-21         Sat
-## 66     2009-03-24         Tue
-## 67     2009-03-26         Thu
-## 68     2009-03-27         Fri
-## 69     2009-03-29         Sun
-## 70     2009-03-31         Tue
-## 71     2009-04-01         Wed
-## 72     2009-04-03         Fri
-## 73     2009-04-05         Sun
-## 74     2009-04-07         Tue
-## 75     2009-04-09         Thu
-## 76     2009-04-10         Fri
-## 77     2009-04-12         Sun
-## 78     2009-04-14         Tue</code></pre>
+distinct_dates %&gt;% 
+  kable()</code></pre>
+<table>
+<thead>
+<tr class="header">
+<th align="left">date_converted</th>
+<th align="left">day_of_week</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">2008-10-28</td>
+<td align="left">Tue</td>
+</tr>
+<tr class="even">
+<td align="left">2008-10-29</td>
+<td align="left">Wed</td>
+</tr>
+<tr class="odd">
+<td align="left">2008-11-01</td>
+<td align="left">Sat</td>
+</tr>
+<tr class="even">
+<td align="left">2008-11-05</td>
+<td align="left">Wed</td>
+</tr>
+<tr class="odd">
+<td align="left">2008-11-09</td>
+<td align="left">Sun</td>
+</tr>
+<tr class="even">
+<td align="left">2008-11-11</td>
+<td align="left">Tue</td>
+</tr>
+<tr class="odd">
+<td align="left">2008-11-14</td>
+<td align="left">Fri</td>
+</tr>
+<tr class="even">
+<td align="left">2008-11-18</td>
+<td align="left">Tue</td>
+</tr>
+<tr class="odd">
+<td align="left">2008-11-20</td>
+<td align="left">Thu</td>
+</tr>
+<tr class="even">
+<td align="left">2008-11-21</td>
+<td align="left">Fri</td>
+</tr>
+<tr class="odd">
+<td align="left">2008-11-23</td>
+<td align="left">Sun</td>
+</tr>
+<tr class="even">
+<td align="left">2008-11-25</td>
+<td align="left">Tue</td>
+</tr>
+<tr class="odd">
+<td align="left">2008-11-28</td>
+<td align="left">Fri</td>
+</tr>
+<tr class="even">
+<td align="left">2008-11-30</td>
+<td align="left">Sun</td>
+</tr>
+<tr class="odd">
+<td align="left">2008-12-02</td>
+<td align="left">Tue</td>
+</tr>
+<tr class="even">
+<td align="left">2008-12-03</td>
+<td align="left">Wed</td>
+</tr>
+<tr class="odd">
+<td align="left">2008-12-05</td>
+<td align="left">Fri</td>
+</tr>
+<tr class="even">
+<td align="left">2008-12-07</td>
+<td align="left">Sun</td>
+</tr>
+<tr class="odd">
+<td align="left">2008-12-09</td>
+<td align="left">Tue</td>
+</tr>
+<tr class="even">
+<td align="left">2008-12-10</td>
+<td align="left">Wed</td>
+</tr>
+<tr class="odd">
+<td align="left">2008-12-12</td>
+<td align="left">Fri</td>
+</tr>
+<tr class="even">
+<td align="left">2008-12-14</td>
+<td align="left">Sun</td>
+</tr>
+<tr class="odd">
+<td align="left">2008-12-16</td>
+<td align="left">Tue</td>
+</tr>
+<tr class="even">
+<td align="left">2008-12-19</td>
+<td align="left">Fri</td>
+</tr>
+<tr class="odd">
+<td align="left">2008-12-20</td>
+<td align="left">Sat</td>
+</tr>
+<tr class="even">
+<td align="left">2008-12-22</td>
+<td align="left">Mon</td>
+</tr>
+<tr class="odd">
+<td align="left">2008-12-23</td>
+<td align="left">Tue</td>
+</tr>
+<tr class="even">
+<td align="left">2008-12-25</td>
+<td align="left">Thu</td>
+</tr>
+<tr class="odd">
+<td align="left">2009-01-02</td>
+<td align="left">Fri</td>
+</tr>
+<tr class="even">
+<td align="left">2009-01-04</td>
+<td align="left">Sun</td>
+</tr>
+<tr class="odd">
+<td align="left">2009-01-06</td>
+<td align="left">Tue</td>
+</tr>
+<tr class="even">
+<td align="left">2009-01-07</td>
+<td align="left">Wed</td>
+</tr>
+<tr class="odd">
+<td align="left">2009-01-09</td>
+<td align="left">Fri</td>
+</tr>
+<tr class="even">
+<td align="left">2009-01-11</td>
+<td align="left">Sun</td>
+</tr>
+<tr class="odd">
+<td align="left">2009-01-13</td>
+<td align="left">Tue</td>
+</tr>
+<tr class="even">
+<td align="left">2009-01-14</td>
+<td align="left">Wed</td>
+</tr>
+<tr class="odd">
+<td align="left">2009-01-16</td>
+<td align="left">Fri</td>
+</tr>
+<tr class="even">
+<td align="left">2009-01-19</td>
+<td align="left">Mon</td>
+</tr>
+<tr class="odd">
+<td align="left">2009-01-21</td>
+<td align="left">Wed</td>
+</tr>
+<tr class="even">
+<td align="left">2009-01-22</td>
+<td align="left">Thu</td>
+</tr>
+<tr class="odd">
+<td align="left">2009-01-25</td>
+<td align="left">Sun</td>
+</tr>
+<tr class="even">
+<td align="left">2009-01-30</td>
+<td align="left">Fri</td>
+</tr>
+<tr class="odd">
+<td align="left">2009-01-31</td>
+<td align="left">Sat</td>
+</tr>
+<tr class="even">
+<td align="left">2009-02-02</td>
+<td align="left">Mon</td>
+</tr>
+<tr class="odd">
+<td align="left">2009-02-04</td>
+<td align="left">Wed</td>
+</tr>
+<tr class="even">
+<td align="left">2009-02-05</td>
+<td align="left">Thu</td>
+</tr>
+<tr class="odd">
+<td align="left">2009-02-08</td>
+<td align="left">Sun</td>
+</tr>
+<tr class="even">
+<td align="left">2009-02-10</td>
+<td align="left">Tue</td>
+</tr>
+<tr class="odd">
+<td align="left">2009-02-17</td>
+<td align="left">Tue</td>
+</tr>
+<tr class="even">
+<td align="left">2009-02-18</td>
+<td align="left">Wed</td>
+</tr>
+<tr class="odd">
+<td align="left">2009-02-20</td>
+<td align="left">Fri</td>
+</tr>
+<tr class="even">
+<td align="left">2009-02-22</td>
+<td align="left">Sun</td>
+</tr>
+<tr class="odd">
+<td align="left">2009-02-24</td>
+<td align="left">Tue</td>
+</tr>
+<tr class="even">
+<td align="left">2009-02-26</td>
+<td align="left">Thu</td>
+</tr>
+<tr class="odd">
+<td align="left">2009-02-27</td>
+<td align="left">Fri</td>
+</tr>
+<tr class="even">
+<td align="left">2009-03-01</td>
+<td align="left">Sun</td>
+</tr>
+<tr class="odd">
+<td align="left">2009-03-03</td>
+<td align="left">Tue</td>
+</tr>
+<tr class="even">
+<td align="left">2009-03-06</td>
+<td align="left">Fri</td>
+</tr>
+<tr class="odd">
+<td align="left">2009-03-09</td>
+<td align="left">Mon</td>
+</tr>
+<tr class="even">
+<td align="left">2009-03-11</td>
+<td align="left">Wed</td>
+</tr>
+<tr class="odd">
+<td align="left">2009-03-12</td>
+<td align="left">Thu</td>
+</tr>
+<tr class="even">
+<td align="left">2009-03-15</td>
+<td align="left">Sun</td>
+</tr>
+<tr class="odd">
+<td align="left">2009-03-17</td>
+<td align="left">Tue</td>
+</tr>
+<tr class="even">
+<td align="left">2009-03-19</td>
+<td align="left">Thu</td>
+</tr>
+<tr class="odd">
+<td align="left">2009-03-21</td>
+<td align="left">Sat</td>
+</tr>
+<tr class="even">
+<td align="left">2009-03-24</td>
+<td align="left">Tue</td>
+</tr>
+<tr class="odd">
+<td align="left">2009-03-26</td>
+<td align="left">Thu</td>
+</tr>
+<tr class="even">
+<td align="left">2009-03-27</td>
+<td align="left">Fri</td>
+</tr>
+<tr class="odd">
+<td align="left">2009-03-29</td>
+<td align="left">Sun</td>
+</tr>
+<tr class="even">
+<td align="left">2009-03-31</td>
+<td align="left">Tue</td>
+</tr>
+<tr class="odd">
+<td align="left">2009-04-01</td>
+<td align="left">Wed</td>
+</tr>
+<tr class="even">
+<td align="left">2009-04-03</td>
+<td align="left">Fri</td>
+</tr>
+<tr class="odd">
+<td align="left">2009-04-05</td>
+<td align="left">Sun</td>
+</tr>
+<tr class="even">
+<td align="left">2009-04-07</td>
+<td align="left">Tue</td>
+</tr>
+<tr class="odd">
+<td align="left">2009-04-09</td>
+<td align="left">Thu</td>
+</tr>
+<tr class="even">
+<td align="left">2009-04-10</td>
+<td align="left">Fri</td>
+</tr>
+<tr class="odd">
+<td align="left">2009-04-12</td>
+<td align="left">Sun</td>
+</tr>
+<tr class="even">
+<td align="left">2009-04-14</td>
+<td align="left">Tue</td>
+</tr>
+</tbody>
+</table>
 <pre class="r"><code>ggplot(converted_date, aes(x = wday(date_converted, label = TRUE))) +
   geom_bar() +
   labs(title = &quot;Count of Games on Distinct Days&quot;,

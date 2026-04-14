@@ -30,7 +30,8 @@ marital_status_summary <- gss_cat %>%
   )) %>% 
   count(marital)
 
-marital_status_summary
+marital_status_summary %>% 
+  kable()
 ```
 ^[Question 1 Complete.]
 
@@ -42,7 +43,8 @@ marital_status_prop <- marital_status_summary <- gss_cat %>%
   group_by(year) %>%
   mutate(proportion = count / sum(count)) 
 
-marital_status_prop
+marital_status_prop %>% 
+  kable()
 ```
 ^[Question 2 Complete.]
 
@@ -53,11 +55,13 @@ max_year <- max(marital_status_prop$year, na.rm = TRUE)
 max_year_proportions <- marital_status_prop %>% 
   filter(year == max_year) %>%
   select(year, marital, proportion) 
-max_year_proportions 
+max_year_proportions %>% 
+  kable()
 
 marital_status_reordered <- marital_status_prop %>%
   mutate(marital = fct_reorder(marital, ifelse(year == max_year, proportion, NA))) 
-marital_status_reordered
+marital_status_reordered %>% 
+  kable()
 ```
 ^[Question 3 Complete.]
 
@@ -73,11 +77,11 @@ Looking at the line plot above, married is the marital status with the highest p
 
 ### Date Conversion
 ```{r}
-
 conversion <- lakers %>%
-  mutate(date_converted = make_date(date)) %>%
-  head(6) 
-conversion
+  mutate(date_converted = make_date(date))
+conversion %>%
+  head(6) %>%
+  kable()
 ```
 I believe that the make_date() command does not work in this instance because it needs seperate, individual values for the year, month, and day. For example, it would have to be make_date(2008, 10, 28) not make_date(date). But, if you replace that command with ymd, there would be no issues and the correct output would be provided. ^[Question 1 Complete.]
 
@@ -87,9 +91,11 @@ converted_date <- lakers %>%
   mutate(
     date_string = as.character(date),    
     date_converted = ymd(date_string) 
-  ) %>% head(6) 
+  )
 
-converted_date
+converted_date %>% 
+  head(6) %>%
+  kable()
 ```
 This way works much better than the make_date command as the as.character commands allowed me to convert the integer date into a string. Now, I am able to use the ymd command more clearly on that string to provide the correct output with the right format as well. ^[Question 2 Complete.] 
 
@@ -102,7 +108,8 @@ converted_date <- lakers %>%
 distinct_dates <- converted_date %>%
   distinct(date_converted) %>%  # Find unique dates
   mutate(day_of_week = wday(date_converted, label = TRUE))
-distinct_dates
+distinct_dates %>% 
+  kable()
 
 ggplot(converted_date, aes(x = wday(date_converted, label = TRUE))) +
   geom_bar() +
